@@ -1,0 +1,72 @@
+# ─── Python ──────────────────────────────────────────────────
+# Кеш і артефакти збірки Python — не потрібні в репо
+__pycache__/                # кеш байт-коду Python
+*.py[cod]                   # скомпільовані файли .pyc/.pyo
+*$py.class                  # компіляція під Jython (рідко, але зустрічається)
+*.so                        # нативні бібліотеки (C-розширення)
+.Python                     # маркер віртуального оточення
+build/                      # артефакти збірки пакетів
+develop-eggs/               # старі egg-пакети
+dist/                       # дистрибутиви (wheel/sdist)
+downloads/
+eggs/
+.eggs/
+lib/                        # локальні копії залежностей
+lib64/
+parts/                      # частини збірки
+sdist/
+var/
+wheels/
+*.egg-info/                 # метадані egg-пакета
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─── Virtual environments ────────────────────────────────────
+# Кожен розробник має своє оточення — воно не комітиться
+.venv/
+venv/
+ENV/
+env/
+backend/.venv/              # оточення саме в backend/ (за §3)
+
+# ─── Test / lint caches ──────────────────────────────────────
+# Кеші інструментів — локальні, не потрібні іншим
+.pytest_cache/              # кеш pytest
+.ruff_cache/                # кеш ruff
+.mypy_cache/                # кеш mypy (якщо додамо пізніше)
+.coverage                   # файл покриття
+.coverage.*
+htmlcov/                    # HTML-звіт покриття
+coverage.xml
+
+# ─── Node / frontend ─────────────────────────────────────────
+# Frontend з'явиться на Етапі 4; ці правила — на випередження
+node_modules/
+frontend/dist/              # збірка Vite
+frontend/.vite/             # кеш Vite
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ─── Secrets & local config ──────────────────────────────────
+# .env містить секрети (паролі, ключі) — НІКОЛИ не комітити
+.env
+.env.*
+!.env.example               # ...але шаблон .env.example комітимо
+
+# ─── Project-specific ────────────────────────────────────────
+# Сирі дані скрапінгу та бекапи — локальні, великі, не для git
+data/raw/                   # сирі JSON/HTML з скраперів (§3)
+backups/                    # бекапи MongoDB (§6)
+logs/                       # локальні логи
+
+# ─── OS / editors ────────────────────────────────────────────
+# Сміття ОС і IDE — не має потрапляти в репо
+.DS_Store                   # macOS
+Thumbs.db                   # Windows
+.idea/                      # JetBrains IDE
+.vscode/                    # VS Code
+*.swp                       # vim swap-файли
+*~                          # бекап-файли редакторів

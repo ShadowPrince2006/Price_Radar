@@ -1,0 +1,65 @@
+# ─── Система збірки ─────────────────────────────────────────
+# hatchling — сучасний, простий build-backend; обрано за §3.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# ─── Метадані проєкту ───────────────────────────────────────
+[project]
+name = "price-radar-core"
+version = "0.1.0"
+description = "PriceRadarUA — price comparison across Ukrainian grocery chains"
+# Мінімальна версія Python. 3.13 — бо використовуємо сучасний синтаксис і типи.
+requires-python = ">=3.13"
+
+# Основні залежності. Версії зафіксовані діапазонами (>=X,<Y), щоб
+# отримувати багфікси, але не мажорні зміни з потенційними поломками.
+dependencies = [
+    "fastapi>=0.115,<1",          # веб-фреймворк (Етап 4)
+    "uvicorn[standard]>=0.32,<1", # ASGI-сервер для FastAPI
+    "pydantic>=2.9,<3",           # валідація даних (RawItem, схеми API)
+    "pydantic-settings>=2.6,<3",  # читання .env у Settings (Етап 1)
+    "pymongo>=4.10,<5",           # async-клієнт MongoDB (Етап 2)
+    "aiohttp>=3.11,<4",           # асинхронний HTTP-клієнт (скрапери, Етап 1)
+    "beautifulsoup4>=4.12,<5",    # парсинг HTML (ATB, Етап 1)
+    "tenacity>=9.0,<10",          # retry/backoff (HttpClient, Етап 1)
+    "playwright>=1.49,<2",        # headless-браузер для Сільпо (fallback, Етап 3)
+    "rapidfuzz>=3.11,<4",         # fuzzy-порівняння назв (метчинг, Етап 3)
+    "argon2-cffi>=23,<25",        # хешування паролів (адмінка, Етап 6)
+    "apscheduler>=3.11,<4",       # планувальник нічних прогонів (Етап 7)
+    "loguru>=0.7,<1",             # структуровані логи (Етап 7)
+]
+
+# Залежності лише для розробки/тестів. Ставляться через: pip install -e ".[dev]"
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",               # тестовий раннер
+    "pytest-asyncio>=0.24,<1",    # тести async-функцій
+    "httpx>=0.28,<1",             # HTTP-клієнт для тестів API (FastAPI TestClient)
+    "respx>=0.21,<1",             # мок aiohttp/httpx у тестах скраперів
+    "ruff>=0.8,<1",               # лінтер + форматер (замінює flake8+black+isort)
+]
+
+# ─── Збірка пакета ──────────────────────────────────────────
+# hatchling шукає пакет `app` у директорії backend/. Явно вказуємо,
+# щоб уникнути плутанини з іншими каталогами.
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+# ─── Налаштування pytest ────────────────────────────────────
+# testpaths — де шукати тести (тільки tests/, не чіпаємо app/)
+# pythonpath — щоб `import app` працював без встановлення пакета
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# ─── Налаштування ruff (лінтер + форматер) ──────────────────
+[tool.ruff]
+line-length = 100          # довжина рядка (за §3)
+target-version = "py313"   # орієнтуємося на синтаксис Python 3.13
+
+[tool.ruff.lint]
+# E — pycodestyle errors, F — pyflakes, I — isort (порядок імпортів),
+# B — flake8-bugbear (типові баги), UP — pyupgrade (сучасний синтаксис).
+# За §3.
+select = ["E", "F", "I", "B", "UP"]

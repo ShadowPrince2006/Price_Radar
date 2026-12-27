@@ -1,0 +1,30 @@
+# PriceRadarUA — Docker Compose (Етап 0)
+# Містить лише MongoDB. На Етапі 7 сюди додадуться api/worker/scheduler,
+# на Етапі 8 — web/nginx. Див. §3 PROJECT_MASTER.md.
+
+services:
+  mongo:
+    image: mongo:8.0                      # версія зафіксована (§3)
+    container_name: price-radar-mongo     # ім'я для зручності в docker ps
+    restart: unless-stopped               # автоматичний рестарт після падіння/перезавантаження
+
+    # Прив'язуємо порт ЛИШЕ до localhost, щоб БД не була доступна з мережі.
+    # Це важливо: MongoDB без пароля — небезпечно виставляти назовні.
+    ports:
+      - "127.0.0.1:27017:27017"
+
+    # Дані MongoDB живуть у іменованому volume, щоб не губитися при перестворенні контейнера.
+    volumes:
+      - mongo_data:/data/db
+
+    # Healthcheck: docker compose ps покаже "healthy", коли Mongo відповідає на ping.
+    # Потрібно, щоб скрипти/CI могли чекати готовності БД, а не "вгадувати".
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s     # як часто перевіряти
+      timeout: 5s       # максимум чекати на відповідь
+      retries: 5        # скільки разів поспіль провалитися → "unhealthy"
+      start_period: 10s # час на перший старт (Mongo піднімається не миттєво)
+
+volumes:
+  mongo_data:           # іменований volume (зберігається між перезапусками)

@@ -1,0 +1,51 @@
+# PriceRadarUA — GitHub Actions CI (Етап 0)
+# На Етапі 0 перевіряємо лише backend: лінт + формат + тести.
+# Job `frontend` додамо на Етапі 4, `docker` (docker compose build) — на Етапі 8.
+# Див. §6 і §7.3 PROJECT_MASTER.md.
+
+name: CI
+
+# Коли запускати: на кожен push у main і на кожен pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    # ubuntu-latest — стандартний runner GitHub Actions (Docker уже є)
+    runs-on: ubuntu-latest
+
+    # Усі команди виконуємо в backend/, бо там pyproject.toml і код (§3)
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      # 1. Забрати код репозиторію
+      - uses: actions/checkout@v4
+
+      # 2. Поставити Python 3.13 + кеш pip (щоб не качати залежності щоразу)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      # 3. Встановити залежності з dev-групою (pytest, ruff, ...)
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # 4. Лінтер: помилки стилю/потенційні баги → fail
+      - name: Lint (ruff check)
+        run: ruff check .
+
+      # 5. Форматер: перевірка формату БЕЗ зміни файлів → fail, якщо не відформатовано
+      - name: Format check (ruff format)
+        run: ruff format --check .
+
+      # 6. Тести
+      - name: Tests (pytest)
+        run: pytest
