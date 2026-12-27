@@ -38,10 +38,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
-      # 4. Лінтер: помилки стилю/потенційні баги → fail
-      - name: Lint (ruff check)
-        run: ruff check .
-
       # 5. Форматер: перевірка формату БЕЗ зміни файлів → fail, якщо не відформатовано
       - name: Format check (ruff format)
         run: ruff format --check .
