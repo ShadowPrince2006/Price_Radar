@@ -3,6 +3,9 @@
 from datetime import UTC, datetime
 from typing import Any
 
+from bson import ObjectId
+from pymongo.asynchronous.database import AsyncDatabase
+
 from app.domain.normalization import (
     compute_unit_price,
     is_private_label,
@@ -12,9 +15,6 @@ from app.domain.normalization import (
     parse_variant,
 )
 from app.domain.pricing import ResolvedPrice, resolve_price
-from bson import ObjectId
-from pymongo.asynchronous.database import AsyncDatabase
-
 from app.scrapers.base import RawItem
 
 
