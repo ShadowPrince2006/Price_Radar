@@ -64,9 +64,9 @@ async def scrape(category_slug: str, run_id: str, max_pages: int) -> None:
         category = await db.categories.find_one({"slug": "drinking_water"})
         if store is None or category is None:
             print(
-                "[db] Довідники stores/categories не ініціалізовано. " \
+                "[db] Довідники stores/categories не ініціалізовано. "
                 "Запусти: python -m scripts.init_db"
-                )
+            )
             sys.exit(1)
 
         store_id = store["_id"]
@@ -153,14 +153,18 @@ async def scrape(category_slug: str, run_id: str, max_pages: int) -> None:
 
         for item in items:
             try:
-                store_item_id, is_new, resolved, unit_price_kop, pack_unit = (
-                    await upsert_store_item(
-                        db,
-                        store_id=store_id,
-                        category_id=category_id,
-                        item=item,
-                        now=captured_at,
-                    )
+                (
+                    store_item_id,
+                    is_new,
+                    resolved,
+                    unit_price_kop,
+                    pack_unit,
+                ) = await upsert_store_item(
+                    db,
+                    store_id=store_id,
+                    category_id=category_id,
+                    item=item,
+                    now=captured_at,
                 )
                 if is_new:
                     items_new += 1
