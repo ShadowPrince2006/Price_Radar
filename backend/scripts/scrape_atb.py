@@ -63,7 +63,10 @@ async def scrape(category_slug: str, run_id: str, max_pages: int) -> None:
         store = await db.stores.find_one({"slug": "atb"})
         category = await db.categories.find_one({"slug": "drinking_water"})
         if store is None or category is None:
-            print("[db] Довідники stores/categories не ініціалізовано. Запусти: python -m scripts.init_db")
+            print(
+                "[db] Довідники stores/categories не ініціалізовано. " \
+                "Запусти: python -m scripts.init_db"
+                )
             sys.exit(1)
 
         store_id = store["_id"]

@@ -1,7 +1,6 @@
 """Unit-тести нормалізації та ціноутворення (§7.5)."""
 
 import pytest
-
 from app.domain.normalization import (
     compute_unit_price,
     is_private_label,
@@ -11,6 +10,7 @@ from app.domain.normalization import (
     parse_variant,
 )
 from app.domain.pricing import resolve_price
+
 from app.services.writer import normalize_from_name_raw
 
 
