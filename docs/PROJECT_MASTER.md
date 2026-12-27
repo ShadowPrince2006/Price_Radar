@@ -470,11 +470,11 @@ price-radar-core/
 
 **Задачі**
 
-- [ ] **0.1** Інструменти: Docker Desktop, Python 3.13, Node.js >=22 LTS, Git.
-- [ ] **0.2** Каркас репозиторію: `backend/pyproject.toml`, `backend/app/__init__.py`, `tests/unit/test_smoke.py`, `Makefile`, `README.md`, `.env.example`, `.gitignore`, CI job `backend`, `docker-compose.yml` (`mongo:8.0`), git `main`.
-- [ ] **0.3** Python-оточення: `backend/.venv`, `pip install -e ".[dev]"`, `pytest` (smoke-тест), `ruff` / `ruff format`.
-- [ ] **0.4** GitHub: remote `price-radar-core`, `git push -u origin main`, захист гілки `main`.
-- [ ] **0.5** Локально: `.env` з `.env.example`; `docker compose up -d` → Mongo healthy; перевірка `mongosh`.
+- [x] **0.1** Інструменти: Docker Desktop, Python 3.13, Node.js >=22 LTS, Git.
+- [x] **0.2** Каркас репозиторію: `backend/pyproject.toml`, `backend/app/__init__.py`, `tests/unit/test_smoke.py`, `Makefile`, `README.md`, `.env.example`, `.gitignore`, CI job `backend`, `docker-compose.yml` (`mongo:8.0`), git `main`.
+- [x] **0.3** Python-оточення: `backend/.venv`, `pip install -e ".[dev]"`, `pytest` (smoke-тест), `ruff` / `ruff format`.
+- [x] **0.4** GitHub: remote `price-radar-core`, `git push -u origin main`, захист гілки `main`.
+- [x] **0.5** Локально: `.env` з `.env.example`; `docker compose up -d` → Mongo healthy; перевірка `mongosh`.
 
 **Мінізадачі / мікрозадачі**
 
@@ -505,10 +505,10 @@ price-radar-core/
 
 **Задачі**
 
-- [ ] **1.1** Конфігурація: `Settings` (14 полів `.env.example`), читання `.env` з кореня репо, `RAW_DIR` від кореня — `backend/app/core/config.py`.
-- [ ] **1.2** HTTP-клієнт + `robots.txt`: ≤1 запит/2 с, UA, backoff 403/429/5xx, `can_fetch()` — `backend/app/scrapers/http_client.py`, `backend/app/scrapers/robots.py`.
-- [ ] **1.3** Контракт скрапера: `RawItem`, `BaseScraper` — `backend/app/scrapers/base.py`.
-- [ ] **1.4** Скрапер АТБ + CLI: дослідження, фікстури, ціни в копійки, фільтр «Моршинська», сирий JSON — `backend/app/scrapers/atb.py`, `backend/scripts/scrape_atb.py`, `backend/fixtures/atb/`.
+- [x] **1.1** Конфігурація: `Settings` (14 полів `.env.example`), читання `.env` з кореня репо, `RAW_DIR` від кореня — `backend/app/core/config.py`.
+- [x] **1.2** HTTP-клієнт + `robots.txt`: ≤1 запит/2 с, UA, backoff 403/429/5xx, `can_fetch()` — `backend/app/scrapers/http_client.py`, `backend/app/scrapers/robots.py`.
+- [x] **1.3** Контракт скрапера: `RawItem`, `BaseScraper` — `backend/app/scrapers/base.py`.
+- [x] **1.4** Скрапер АТБ + CLI: дослідження, фікстури, ціни в копійки, фільтр «Моршинська», сирий JSON — `backend/app/scrapers/atb.py`, `backend/scripts/scrape_atb.py`, `backend/fixtures/atb/`.
 
 **Мінізадачі / мікрозадачі**
 
