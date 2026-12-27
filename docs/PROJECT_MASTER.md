@@ -432,8 +432,8 @@ price-radar-core/
 
 | Етап | Назва | Статус | Власник | Залежить від | Гейт |
 |---|---|---|---|---|---|
-| 0 | Підготовка середовища | ⬜ | усі / І | — | `docker compose up -d` → Mongo; `pytest` + `ruff`; `git status` чистий |
-| 1 | Каркас бекенду + скрапер АТБ | ⬜ | І | 0 | `python -m scripts.scrape_atb` → `data/raw/atb/{date}/{run_id}.json`, ≥5 товарів Моршинської |
+| 0 | Підготовка середовища | ✅ | усі / І | — | `docker compose up -d` → Mongo; `pytest` + `ruff`; `git status` чистий |
+| 1 | Каркас бекенду + скрапер АТБ | ✅ | І | 0 | `python -m scripts.scrape_atb` → `data/raw/atb/{date}/{run_id}.json`, ≥5 товарів Моршинської |
 | 2 | Нормалізація + MongoDB | ⬜ | Є | 1 | `pack_size=1.5`, `pack_unit=l`, `variant=still`; повторний запуск без дублів |
 | 3 | Скрапер Сільпо + метчинг | ⬜ | І (3.1–3.2), Є (3.3) | 1 (Сільпо), 2 | ≥10 товарів бренду `offers_count=2`; `auto` і `review`; тайм-бокс → fallback |
 | 4 | Публічний API + перший фронтенд | ⬜ | Д-я (4.1–4.2), Д-о (4.3) | 2, 3 | S1+S2 у браузері: пошук, картка, 2 мережі, ціна/л, графік |
@@ -446,7 +446,7 @@ price-radar-core/
 
 ### 7.3. Етап 0 — Підготовка середовища
 
-**Фаза 0 · Статус: ⬜ · Власник: усі / І · Залежить від: —**
+**Фаза 0 · Статус: ✅ · Власник: усі / І · Залежить від: —**
 
 **Мета:** робоче середовище, репозиторій і Mongo готові; `pytest`, `ruff`, `docker compose` працюють.
 
@@ -484,7 +484,7 @@ price-radar-core/
 
 ### 7.4. Етап 1 — Каркас бекенду + скрапер АТБ
 
-**Фаза 1 · Статус: ⬜ · Власник: І · Залежить від: Етап 0**
+**Фаза 1 · Статус: ✅ · Власник: І · Залежить від: Етап 0**
 
 **Мета:** отримати сирий JSON із товарами Моршинської з сайту АТБ у `data/raw/atb/{YYYY-MM-DD}/{run_id}.json`.
 
@@ -498,7 +498,7 @@ price-radar-core/
 | `backend/app/scrapers/http_client.py` | `HttpClient`: `aiohttp`, rate limit ≤1 запит/2 с, ≤2 паралельних, `User-Agent`, backoff на 403/429/5xx через `tenacity` |
 | `backend/app/scrapers/robots.py` | `can_fetch(url, user_agent)`; перевірка `robots.txt` перед стартом скрапера |
 | `backend/app/scrapers/base.py` | Pydantic `RawItem` (`external_id`, `name_raw`, `url`, `image_url`, `regular_price_kop`, `discount_price_kop`, `event_price_kop`, `is_promo`, `in_stock`, `extra`) і абстрактний `BaseScraper` з `fetch_catalog(category_external_id)` |
-| `backend/app/scrapers/atb.py` | `ATBScraper`: `aiohttp` + BeautifulSoup, парсинг карток, ціни в копійки, фільтр за брендом «Моршинська» |
+| `backend/app/scrapers/atb.py` | `ATBScraper`: `aiohttp` + BeautifulSoup, парсинг карток, ціни в копійки, пагінація `?page=N` |
 | `backend/scripts/scrape_atb.py` | CLI `python -m scripts.scrape_atb`; збереження сирого JSON у `data/raw/atb/{YYYY-MM-DD}/{run_id}.json`; вивід кількості товарів |
 | `backend/fixtures/atb/` | 1–2 збережені HTML-сторінки категорії для contract-тестів |
 | `Makefile` | Додати ціль `scrape-atb` |
@@ -516,7 +516,7 @@ price-radar-core/
 
 ### 7.5. Етап 2 — Нормалізація + MongoDB
 
-**Фаза 1 · Статус: ⬜ · Власник: Є · Залежить від: Етап 1**
+**Фаза 1 · Статус: 🟡 · Власник: Є · Залежить від: Етап 1**
 
 **Мета:** сирі товари перетворюються в нормалізовані `store_items`; снапшоти пишуться ідемпотентно.
 
