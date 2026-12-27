@@ -1,72 +1,68 @@
 # ─── Python ──────────────────────────────────────────────────
 # Кеш і артефакти збірки Python — не потрібні в репо
-__pycache__/                # кеш байт-коду Python
-*.py[cod]                   # скомпільовані файли .pyc/.pyo
-*$py.class                  # компіляція під Jython (рідко, але зустрічається)
-*.so                        # нативні бібліотеки (C-розширення)
-.Python                     # маркер віртуального оточення
-build/                      # артефакти збірки пакетів
-develop-eggs/               # старі egg-пакети
-dist/                       # дистрибутиви (wheel/sdist)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
 downloads/
 eggs/
 .eggs/
-lib/                        # локальні копії залежностей
+lib/
 lib64/
-parts/                      # частини збірки
+parts/
 sdist/
 var/
 wheels/
-*.egg-info/                 # метадані egg-пакета
+*.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
 
 # ─── Virtual environments ────────────────────────────────────
-# Кожен розробник має своє оточення — воно не комітиться
+# Кожен розробник має своє оточення — воно не комітиться.
+# Без слеша на початку .venv/ матчить на будь-якій глибині.
 .venv/
 venv/
 ENV/
 env/
-backend/.venv/              # оточення саме в backend/ (за §3)
 
 # ─── Test / lint caches ──────────────────────────────────────
-# Кеші інструментів — локальні, не потрібні іншим
-.pytest_cache/              # кеш pytest
-.ruff_cache/                # кеш ruff
-.mypy_cache/                # кеш mypy (якщо додамо пізніше)
-.coverage                   # файл покриття
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
 .coverage.*
-htmlcov/                    # HTML-звіт покриття
+htmlcov/
 coverage.xml
 
 # ─── Node / frontend ─────────────────────────────────────────
-# Frontend з'явиться на Етапі 4; ці правила — на випередження
 node_modules/
-frontend/dist/              # збірка Vite
-frontend/.vite/             # кеш Vite
+frontend/dist/
+frontend/.vite/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
 # ─── Secrets & local config ──────────────────────────────────
-# .env містить секрети (паролі, ключі) — НІКОЛИ не комітити
+# .env містить секрети — НІКОЛИ не комітити; шаблон .env.example — комітимо.
 .env
 .env.*
-!.env.example               # ...але шаблон .env.example комітимо
+!.env.example
 
 # ─── Project-specific ────────────────────────────────────────
-# Сирі дані скрапінгу та бекапи — локальні, великі, не для git
-data/raw/                   # сирі JSON/HTML з скраперів (§3)
-backups/                    # бекапи MongoDB (§6)
-logs/                       # локальні логи
+data/raw/
+backups/
+logs/
 
 # ─── OS / editors ────────────────────────────────────────────
-# Сміття ОС і IDE — не має потрапляти в репо
-.DS_Store                   # macOS
-Thumbs.db                   # Windows
-.idea/                      # JetBrains IDE
-.vscode/                    # VS Code
-*.swp                       # vim swap-файли
-*~                          # бекап-файли редакторів
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
